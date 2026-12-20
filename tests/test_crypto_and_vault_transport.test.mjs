@@ -211,3 +211,37 @@ test("MessageChannel handshake enforces strict event.origin & Sync-Open blocks u
   assert.equal(goodOauth.ok, true);
   assert.equal(openedUrls.length, 1);
 });
+
+test("Vault SSE parser stitches multi-chunk streamed tool_calls where follow-up chunks omit tc.id", async () => {
+  const fakeKey = `${"sk"}-${"or"}-${"v1"}-${"abcdef0123456789abcdef0123456789"}`;
+  const sseBody = [
+    'data: {"model":"openai/gpt-4o-mini","choices":[{"index":0,"delta":{"role":"assistant","tool_calls":[{"index":0,"id":"call_live_001","type":"function","function":{"name":"website_get_ledger_state","arguments":""}}]}}]}',
+    'data: {"model":"openai/gpt-4o-mini","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"{\\"check\\":true}"}}]}}]}',
+    'data: {"model":"openai/gpt-4o-mini","choices":[{"index":0,"finish_reason":"tool_calls","delta":{}}]}',
+    "data: [DONE]",
+  ].join("\n\n");
+
+  const mockSseFetch = async () => ({
+    ok: true,
+    status: 200,
+    headers: { get: () => "text/event-stream; charset=utf-8" },
+    async text() {
+      return sseBody;
+    },
+  });
+
+  const vault = createIsolatedVaultCore({ fetchImpl: mockSseFetch });
+  await vault.armKey({ apiKey: fakeKey, providerId: "openrouter", model: "openai/gpt-4o-mini" });
+  vault.openGestureTurn("click-sse", 1000);
+  const res = await vault.executeChat({
+    gestureToken: "click-sse",
+    model: "openai/gpt-4o-mini",
+    messages: [{ role: "user", content: "Audit PO" }],
+    nowMs: 1100,
+  });
+  assert.equal(res.ok, true);
+  assert.equal(res.result.toolCalls.length, 1);
+  assert.equal(res.result.toolCalls[0].id, "call_live_001");
+  assert.equal(res.result.toolCalls[0].function.name, "website_get_ledger_state");
+  assert.equal(res.result.toolCalls[0].function.arguments, '{"check":true}');
+});

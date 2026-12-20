@@ -130,7 +130,9 @@ els.saveBtn.addEventListener("click", async () => {
     return;
   }
   const detected = detectProviderFromKey(raw, selectedProviderId);
-  selectProvider(detected);
+  if (detected !== selectedProviderId) {
+    selectProvider(detected);
+  }
   const res = await vaultCore.armKey({
     apiKey: raw,
     providerId: detected,

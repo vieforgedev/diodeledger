@@ -17,6 +17,8 @@ export const VAULT_PROTOCOL = "keydiode-vault/v1";
 export const DEFAULT_ALLOWED_MODELS = Object.freeze([
   "alibaba/qwen3.8-flash",
   "google/gemma-4-31b-it:free",
+  "google/gemma-4-31b-it",
+  "openai/gpt-4o-mini",
   "gpt-4o-mini",
   "gpt-4.1-mini",
   "gemini-2.5-flash-lite",
@@ -205,7 +207,16 @@ async function parseOpenAiResponse(resp) {
     if (typeof delta.content === "string") content += delta.content;
     if (Array.isArray(delta.tool_calls)) {
       for (const tc of delta.tool_calls) {
-        const key = tc.id || (tc.index !== undefined && tc.index !== null ? `idx_${tc.index}` : `auto_${autoIdx++}`);
+        let key;
+        if (typeof tc.index === "number") {
+          key = `idx_${tc.index}`;
+        } else if (tc.id) {
+          key = `id_${tc.id}`;
+        } else if (tc.function?.name) {
+          key = `auto_${autoIdx++}`;
+        } else {
+          key = toolMap.size > 0 ? [...toolMap.keys()][toolMap.size - 1] : `auto_${autoIdx++}`;
+        }
         let entry = toolMap.get(key);
         if (!entry) {
           entry = {
@@ -214,6 +225,8 @@ async function parseOpenAiResponse(resp) {
             function: { name: "", arguments: "" },
           };
           toolMap.set(key, entry);
+        } else if (tc.id && entry.id.startsWith("call_")) {
+          entry.id = tc.id;
         }
         if (tc.function?.name) entry.function.name += tc.function.name;
         if (tc.function?.arguments) entry.function.arguments += tc.function.arguments;
@@ -222,13 +235,15 @@ async function parseOpenAiResponse(resp) {
     }
   }
 
-  const toolCalls = [...toolMap.values()].map((tc) => ({
-    ...tc,
-    function: {
-      name: tc.function.name,
-      arguments: tc.function.arguments || "{}",
-    },
-  }));
+  const toolCalls = [...toolMap.values()]
+    .filter((tc) => tc.function.name.trim().length > 0)
+    .map((tc) => ({
+      ...tc,
+      function: {
+        name: tc.function.name,
+        arguments: tc.function.arguments || "{}",
+      },
+    }));
   return { content, toolCalls, finishReason, usage, model };
 }
 

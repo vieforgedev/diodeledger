@@ -34,7 +34,7 @@ body {
   font-family: "Fira Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   font-size: 15px;
   line-height: 1.55;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .container {

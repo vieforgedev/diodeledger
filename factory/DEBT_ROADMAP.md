@@ -1,6 +1,6 @@
 # SỔ NỢ HỢP ĐỒNG & KỸ THUẬT (`DEBT_ROADMAP.md`) — diodeledger-open-agentic-web
 
-- **Cập nhật lúc:** `2026-12-20 09:27 UTC`
+- **Cập nhật lúc:** `2026-12-20 09:46 UTC`
 - **Nợ đang mở:** `0` khoản | **Đã trả xong:** `0` khoản
 
 ## 1. Danh sách nợ đang mở (Ưu tiên trả trong Nhịp Dọn Vườn 20%)

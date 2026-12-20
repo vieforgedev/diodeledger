@@ -34,7 +34,7 @@ export const ALLOWED_LLM_PROVIDERS = Object.freeze({
     supportsUsageCheck: true,
     instantRevoke: true,
     deletionLagNote: "Zero-delay deletion via OpenRouter keys page (openrouter.ai/keys/<sha256>).",
-    defaultModels: Object.freeze(["google/gemma-4-31b-it:free", "alibaba/qwen3.8-flash"]),
+    defaultModels: Object.freeze(["google/gemma-4-31b-it:free", "google/gemma-4-31b-it", "openai/gpt-4o-mini", "alibaba/qwen3.8-flash"]),
   }),
   openai: Object.freeze({
     id: "openai",
