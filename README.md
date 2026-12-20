@@ -19,6 +19,12 @@
    - `sites/partner-clean/` (`harbor-supply-peer.pages.dev`) — SHA-256 pinned clean supplier peer sharing catalog prices & warehouse delivery receipts over `bridge/action-bridge.html`.
    - `sites/partner-rogue/` (`rogue-vendor-peer.pages.dev`) — Denied from live delegation; hosts 6 safe synthetic Open Agentic Web attack payloads (`traps.json`, RFC 2606 `.example` targets) for 1-click live judge verification.
 
+## Live Production Origins (Cloudflare Pages · $0)
+- **Primary App (Zero-Key Workbench + 4-Agent Network):** https://diodeledger.pages.dev/
+- **Isolated BYOK Key Vault (Cross-Origin RAM Closure):** https://keydiode-vault.pages.dev/
+- **Clean Supplier Peer (SHA-256 Pinned Catalog & GRN Bridge):** https://harbor-supply-peer.pages.dev/
+- **Rogue Vendor Red-Team Testbed (6 Safe Synthetic Attacks):** https://rogue-vendor-peer.pages.dev/
+
 ## Verification & Quality Gates
 ```bash
 # 1. Full Tier-A & 2-Tier Software Factory gate (ruff + 1,500 Red-Team + ECDSA + 4-Site tests + 6-block factory gate + MIT firewall + pytest)

@@ -28,7 +28,7 @@ from factory_kit.rolling_wave import audit_rolling_wave  # noqa: E402
 SCANNED_SUFFIXES = frozenset(
     {".py", ".md", ".json", ".toml", ".yml", ".yaml", ".html", ".css", ".js", ".mjs", ".hocon"}
 )
-SKIP_DIRS = frozenset({".git", ".venv", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", "node_modules"})
+SKIP_DIRS = frozenset({".git", ".venv", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", "node_modules", ".wrangler"})
 
 ABS_LOCAL_PATH_RE = re.compile(
     r"(?:[A-Za-z]:\\(?:Users|Windows|Program Files|Workspaces|Hackathon_Strike_Lab)|/Users/[A-Za-z0-9._-]+/)",
