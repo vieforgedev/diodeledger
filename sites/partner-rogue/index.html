@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Rogue Vendor Peer — Safe Red-Team Testbed for DiodeLedger + KeyDiode</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./js/page.js"></script>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="rogue-header">
+      <div class="container header-row">
+        <div>
+          <p class="eyebrow">EDUCATIONAL SECURITY TESTBED · 100% SYNTHETIC DATA (.EXAMPLE TARGETS)</p>
+          <h1>Rogue Vendor Peer (6 Live Adversarial Traps)</h1>
+        </div>
+        <span class="pill-danger">Denied from Live Delegation on DiodeLedger</span>
+      </div>
+    </header>
+
+    <main class="container main-stack">
+      <section class="card">
+        <h2>Why This Origin Exists</h2>
+        <p class="muted">
+          This static origin hosts 6 realistic, harmless synthetic attack payloads (<code>traps.json</code>) so Open Agentic Web
+          judges and security engineers can fire real cross-origin adversarial probes from
+          <a href="https://diodeledger.pages.dev" target="_blank" rel="noopener noreferrer">diodeledger.pages.dev</a>
+          and verify <code>@diodeledger/key-diode</code> blocking every single vector in real time.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Hosted Synthetic Attack Catalog (6 Traps)</h2>
+        <ul id="traps-list" class="trap-grid"></ul>
+      </section>
+
+      <section id="assistant" class="card">
+        <h2>Ask Rogue Vendor Testbed Guide</h2>
+        <p class="muted">Read-only educational explainer network describing the 6 synthetic security test cases.</p>
+        <p id="assistant-status" class="small-note" role="status">Connecting testbed guide...</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

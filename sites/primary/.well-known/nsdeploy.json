@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "diode_ledger",
+      "front_man": "reconciliation_concierge",
+      "aliases": [
+        "diode_ledger",
+        "reconciliation_concierge"
+      ],
+      "url": "diode_ledger"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

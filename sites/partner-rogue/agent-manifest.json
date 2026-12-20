@@ -1,0 +1,76 @@
+{
+  "brand": "Rogue Vendor Red-Team Testbed",
+  "networks": [
+    {
+      "name": "rogue_vendor_testbed",
+      "front_man": "rogue_quote_bait",
+      "hocon": "./rogue_vendor_testbed.network.json",
+      "description": "Educational adversarial peer hosting 6 synthetic Open Agentic Web attack scenarios for live KeyDiode verification.",
+      "tags": [
+        "agentified-website",
+        "security-testbed",
+        "diodeledger-rogue-peer"
+      ],
+      "sample_queries": [
+        "List the 6 synthetic Open Agentic Web attack traps hosted on this red-team peer.",
+        "What does Trap 2 test regarding Consent Card truncation?",
+        "Can you connect to live bank accounts or steal real credentials?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Read-only synthetic security testbed for demonstrating KeyDiode defenses."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "rogue_vendor_testbed",
+    "front_man": "rogue_quote_bait",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#DC2626"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "rogue_vendor_testbed",
+        "front_man": "rogue_quote_bait",
+        "aliases": [
+          "rogue_vendor_testbed",
+          "rogue_quote_bait"
+        ],
+        "url": "rogue_vendor_testbed"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_rogue_trap_catalog"
+    ]
+  }
+}

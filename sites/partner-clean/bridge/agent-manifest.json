@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "harbor_supply"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

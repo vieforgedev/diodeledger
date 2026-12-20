@@ -1,0 +1,14 @@
+{
+  "name": "@diodeledger/key-diode",
+  "version": "0.2.0",
+  "description": "Zero-dependency One-Way BYOK API Key Protection, 5-Layer Kill Switch, Passive 99:0 Honeywords, ECDSA P-256 Receipts, and Cross-Origin Vault Transport for Open Agentic Websites",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./diode-guard": "./src/diode_guard.js",
+    "./receipt-signer": "./src/receipt_signer.js",
+    "./vault-transport": "./src/vault_transport.js"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "rogue_vendor_testbed",
+      "front_man": "rogue_quote_bait",
+      "aliases": [
+        "rogue_vendor_testbed",
+        "rogue_quote_bait"
+      ],
+      "url": "rogue_vendor_testbed"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

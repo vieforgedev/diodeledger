@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>KeyDiode Isolated BYOK Vault</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="vault-shell" aria-labelledby="vault-title">
+      <header class="vault-head">
+        <div class="vault-brand">
+          <svg class="vault-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <div>
+            <h1 id="vault-title">KeyDiode Cross-Origin API Key Vault</h1>
+            <p class="vault-sub">Process-isolated RAM closure · 0 localStorage · 0 cookies · One-Way egress only</p>
+          </div>
+        </div>
+        <span id="vault-pill" class="pill pill-idle" role="status">RAM Standby (Zero-Key Ready)</span>
+      </header>
+
+      <section class="provider-row" aria-label="Choose AI provider">
+        <button type="button" class="prov-btn is-active" data-provider="otari_us">Mozilla Otari ($1-$5 cap)</button>
+        <button type="button" class="prov-btn" data-provider="openrouter">OpenRouter (:free / cap)</button>
+        <button type="button" class="prov-btn" data-provider="openai">OpenAI</button>
+        <button type="button" class="prov-btn" data-provider="gemini">Google Gemini</button>
+      </section>
+
+      <section class="oauth-row" aria-label="1-Click Capped OAuth PKCE">
+        <button type="button" id="btn-sync-otari" class="btn-secondary">Open Otari Key Console (Sync-Open)</button>
+        <button type="button" id="btn-sync-openrouter" class="btn-secondary">Open OpenRouter Keys (Sync-Open)</button>
+      </section>
+
+      <section class="key-entry" aria-label="Arm API Key in Vault RAM">
+        <div class="field-group">
+          <label for="vault-key-input">API Key (stays strictly inside Vault origin RAM)</label>
+          <input
+            id="vault-key-input"
+            data-agent-check="key"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Paste otk_..., sk-or-..., sk-..., or AIza... key"
+          />
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="vault-model-select">Pinned Low-Cost Model</label>
+            <select id="vault-model-select">
+              <option value="alibaba/qwen3.8-flash">alibaba/qwen3.8-flash (Otari default)</option>
+              <option value="google/gemma-4-31b-it:free">google/gemma-4-31b-it:free ($0 cap)</option>
+              <option value="gpt-4o-mini">gpt-4o-mini (OpenAI)</option>
+              <option value="gpt-4.1-mini">gpt-4.1-mini (OpenAI)</option>
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Gemini)</option>
+            </select>
+          </div>
+          <button type="button" id="vault-key-save" data-agent-check="key-save" class="btn-primary">Arm Key in RAM</button>
+        </div>
+      </section>
+
+      <section id="vault-warnings" class="notice-box" hidden aria-live="polite"></section>
+
+      <section class="telemetry-bar" aria-label="5-Layer Kill Switch Telemetry">
+        <div class="metric">
+          <span class="metric-label">Loaded Key</span>
+          <code id="vault-masked">None (Zero-Key)</code>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Turn Envelope</span>
+          <code id="vault-steps">0 / 12 steps</code>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Synced Spend</span>
+          <code id="vault-spend">$0.0000</code>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Policy Risk</span>
+          <code id="vault-risk">LOW</code>
+        </div>
+      </section>
+
+      <footer class="vault-actions">
+        <label class="toggle-shared">
+          <input type="checkbox" id="chk-shared-key" />
+          <span>I share this key in another app (pause Shadow-Spend auto-lock)</span>
+        </label>
+        <div class="action-buttons">
+          <button type="button" id="btn-wipe-ram" class="btn-danger">Wipe Vault RAM</button>
+          <a id="link-revoke" class="btn-revoke" href="https://otari.ai/dashboard#/keys" target="_blank" rel="noopener noreferrer">1-Click Provider Revoke</a>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="./vault.js"></script>
+  </body>
+</html>

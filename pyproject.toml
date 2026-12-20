@@ -1,0 +1,31 @@
+[project]
+name = "diodeledger-open-agentic-web"
+version = "0.1.0"
+description = "2-Tier Factory QA & MIT Clean-Room Harness for DiodeLedger + KeyDiode (Open Agentic Web Challenge)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "SIM", "S"]
+ignore = ["E501", "S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["S105", "S106"]
+"factory_kit/*.py" = ["S608", "UP017"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+warn_unused_ignores = true
+ignore_missing_imports = true

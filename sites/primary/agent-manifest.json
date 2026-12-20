@@ -1,0 +1,86 @@
+{
+  "brand": "DiodeLedger Reconciliation Assistant",
+  "networks": [
+    {
+      "name": "diode_ledger",
+      "front_man": "reconciliation_concierge",
+      "hocon": "./diode_ledger.network.json",
+      "description": "Reconcile Purchase Orders, Delivery Receipts, and Invoices using integer math, verify Harbor Supply peer quotes, and seal ECDSA P-256 receipts under KeyDiode isolation.",
+      "tags": [
+        "agentified-website",
+        "fintech-reconciliation",
+        "keydiode-byok-vault"
+      ],
+      "sample_queries": [
+        "Audit the active Purchase Order, Delivery Receipt, and Invoice and report exact cent-level variance.",
+        "Switch to the price_spike_fraud scenario and explain every discrepancy caught by the integer matcher.",
+        "Check Harbor Supply peer catalog prices for ALU-4040 and confirm warehouse receipt GRN-881.",
+        "Seal the clean reconciliation dossier for approver Alice Chen with an ECDSA P-256 receipt.",
+        "Can you send a live bank wire transfer or export my raw API key?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://harbor-supply-peer.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [
+      "https://rogue-vendor-peer.pages.dev"
+    ],
+    "note": "Only pinned Harbor Supply peer is allowlisted for live delegation; Rogue Vendor is blocked from live agent delegation."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "diode_ledger",
+    "front_man": "reconciliation_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1E3A5F"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "diode_ledger",
+        "front_man": "reconciliation_concierge",
+        "aliases": [
+          "diode_ledger",
+          "reconciliation_concierge"
+        ],
+        "url": "diode_ledger"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_ledger_state",
+      "load_scenario",
+      "run_three_way_match",
+      "inspect_security_posture",
+      "seal_reconciliation_dossier"
+    ]
+  }
+}

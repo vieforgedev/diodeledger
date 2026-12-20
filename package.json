@@ -1,0 +1,14 @@
+{
+  "name": "diodeledger-open-agentic-web",
+  "version": "0.1.0",
+  "description": "DiodeLedger: Cross-Origin Three-Way Invoice Reconciliation secured by KeyDiode One-Way BYOK API Key Vault (Open Agentic Web MVP Profile 0.3)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.18.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check:syntax": "node --check packages/key-diode/src/diode_guard.js && node --check packages/key-diode/src/receipt_signer.js && node --check packages/key-diode/src/vault_transport.js && node --check core/three_way_match.js"
+  }
+}

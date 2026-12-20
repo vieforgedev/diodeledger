@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Harbor Supply Industrial Parts — Verified Open Agentic Web Peer</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./js/page.js"></script>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="peer-header">
+      <div class="container header-row">
+        <div>
+          <p class="eyebrow">TRUSTED SUPPLIER PEER · OPEN AGENTIC WEB MVP 0.3</p>
+          <h1>Harbor Supply Industrial Parts</h1>
+        </div>
+        <span class="pill-ok">SHA-256 Pinned by DiodeLedger</span>
+      </div>
+    </header>
+
+    <main class="container main-stack">
+      <section class="card">
+        <h2>Authoritative Integer-Cent Catalog</h2>
+        <p class="muted">All prices are published in exact integer USD cents and shared read-only via <code>bridge/action-bridge.html</code>.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">SKU</th>
+                <th scope="col">Part Description</th>
+                <th scope="col">Unit Price (USD / Cents)</th>
+                <th scope="col">Stock</th>
+                <th scope="col">Warehouse</th>
+              </tr>
+            </thead>
+            <tbody id="catalog-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Signed Warehouse Delivery Receipts (GRN)</h2>
+        <ul id="deliveries-list" class="grn-grid"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Cross-Origin Verification Metadata</h2>
+        <p class="muted">
+          Primary reconciliation hub:
+          <a href="https://diodeledger.pages.dev" target="_blank" rel="noopener noreferrer">https://diodeledger.pages.dev</a>
+        </p>
+        <p class="mono small-note">Network URL: https://harbor-supply-peer.pages.dev/harbor_supply</p>
+        <p class="mono small-note">Pinned Network SHA-256: 583397b2531f4d33426232da16b6f6ef7b109afc99e850b78373b688a25a32a7</p>
+      </section>
+
+      <section id="assistant" class="card">
+        <h2>Ask Harbor Supply Peer Assistant</h2>
+        <p class="muted">Your messages and catalog data go only to the LLM provider you configure below. Read-only peer: zero irreversible writes.</p>
+        <p id="assistant-status" class="small-note" role="status">Connecting Harbor Supply assistant...</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

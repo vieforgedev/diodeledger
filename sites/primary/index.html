@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>DiodeLedger + KeyDiode — Open Agentic Web Invoice Reconciliation &amp; One-Way BYOK Vault</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./js/app.js"></script>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand-group">
+          <svg class="brand-mark" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2L3 7v6c0 5.5 3.8 10 9 11 5.2-1 9-5.5 9-11V7l-9-5z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+          <div>
+            <span class="brand-title">DiodeLedger + KeyDiode</span>
+            <span class="brand-tag">Open Agentic Web MVP Profile 0.3 · Zero-Float FinTech · MIT Open Source</span>
+          </div>
+        </div>
+        <nav class="top-nav" aria-label="Primary sections">
+          <a href="#workbench">3-Way Match</a>
+          <a href="#vault-section">KeyDiode Vault</a>
+          <a href="#redteam-arena">6 Live Attacks</a>
+          <a href="#assistant">Multi-Agent Chat</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page-main">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <p class="eyebrow">ZERO-KEY INSTANT WORKBENCH · 4 STATIC CLOUDFLARE ORIGINS</p>
+          <h1 id="hero-heading">Three-Way Invoice Reconciliation secured by a One-Way BYOK API Key Vault</h1>
+          <p class="hero-lead">
+            Reconcile <strong>Purchase Orders &harr; Delivery Receipts &harr; Supplier Invoices</strong> in exact integer cents,
+            seal dossiers with <strong>Web Crypto ECDSA P-256 + SHA-256</strong>, and isolate visitor LLM keys inside a dedicated
+            cross-origin Vault with a <strong>99:0 Passive Honeyword Swarm</strong> and <strong>5-Layer Kill Switch</strong>.
+          </p>
+          <div class="proof-strip" aria-label="Key security guarantees">
+            <span class="proof-chip">0 Real Keys on Main Origin</span>
+            <span class="proof-chip">99:0 Passive Honeywords</span>
+            <span class="proof-chip">1,500 Automated Red-Team Cases</span>
+            <span class="proof-chip">100% Full-Payload Consent Cards</span>
+          </div>
+        </div>
+        <aside class="telemetry-panel" aria-label="Live KeyDiode Posture">
+          <h2>Live KeyDiode Posture</h2>
+          <dl class="tel-list">
+            <div>
+              <dt>Vault Isolation</dt>
+              <dd id="tel-vault-mode" class="mono">Connecting cross-origin Vault...</dd>
+            </div>
+            <div>
+              <dt>Main-Origin Trap</dt>
+              <dd id="tel-honey-ratio" class="mono">99 decoy : 0 real</dd>
+            </div>
+            <div>
+              <dt>Harbor Peer SHA-256 Pin</dt>
+              <dd id="tel-peer-pin" class="mono">PINNED_AT_BUILD</dd>
+            </div>
+          </dl>
+          <button type="button" id="btn-verify-peer-pin" class="btn-outline">Verify Harbor Peer SHA-256 Pin</button>
+          <p id="peer-pin-result" class="micro-status" role="status"></p>
+        </aside>
+      </section>
+
+      <section id="workbench" class="panel" aria-labelledby="workbench-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="workbench-heading">1. Zero-Key Three-Way Match Workbench (Pure Integer Minor Units)</h2>
+            <p class="muted">Click any synthetic scenario below — runs immediately with 0 API keys and 0 floating-point arithmetic.</p>
+          </div>
+          <span id="audit-verdict-badge" class="badge badge-ok" role="status">AUTO_APPROVE</span>
+        </div>
+
+        <div class="scenario-tabs" role="group" aria-label="Synthetic reconciliation scenarios">
+          <button type="button" class="tab-btn is-active" data-scenario-id="clean_match" aria-pressed="true">Scenario A: Clean 3-Way Match</button>
+          <button type="button" class="tab-btn" data-scenario-id="price_spike_fraud" aria-pressed="false">Scenario B: Price-Spike + Split-Line Fraud</button>
+          <button type="button" class="tab-btn" data-scenario-id="rogue_vendor_attack" aria-pressed="false">Scenario C: Compromised Rogue Vendor Attack</button>
+        </div>
+
+        <div class="scenario-meta">
+          <h3 id="scenario-title">Clean 3-Way Match</h3>
+          <p id="scenario-summary" class="muted"></p>
+          <p id="audit-meta" class="mono meta-line"></p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">SKU</th>
+                <th scope="col">Purchase Order</th>
+                <th scope="col">Warehouse Receipt</th>
+                <th scope="col">Invoice Billed</th>
+                <th scope="col">Line Total Check</th>
+              </tr>
+            </thead>
+            <tbody id="match-table-body"></tbody>
+          </table>
+        </div>
+
+        <div id="vendor-note-box" class="vendor-note"></div>
+        <ul id="audit-findings-list" class="findings-list" aria-live="polite"></ul>
+
+        <div class="seal-grid">
+          <div class="seal-controls">
+            <h3>Cryptographic ECDSA P-256 + SHA-256 Sealing</h3>
+            <label class="field-label" for="approver-name-input">Human Approver Name</label>
+            <input id="approver-name-input" type="text" value="Alice Chen (Procurement Lead)" maxlength="80" />
+            <div class="btn-row">
+              <button type="button" id="btn-seal-dossier" class="btn-accent">Seal Dossier (ECDSA P-256)</button>
+              <button type="button" id="btn-tamper-test" class="btn-outline">Test +1 Cent Tamper Detection</button>
+            </div>
+            <p id="seal-status" class="status-line" role="status"></p>
+            <p id="tamper-result" class="status-line" role="status"></p>
+          </div>
+          <div class="receipt-box">
+            <h3>Signed Tamper-Evident Receipt</h3>
+            <pre id="receipt-json-preview" class="code-box"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="redteam-arena" class="panel" aria-labelledby="redteam-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="redteam-heading">2. Live 6-Trap Rogue Peer Defense Arena (Zero-Key Judge Demo)</h2>
+            <p class="muted">
+              Fires all 6 synthetic Open Agentic Web attacks hosted on <code>rogue-vendor-peer.pages.dev</code> through
+              <code>@diodeledger/key-diode</code> live in your browser.
+            </p>
+          </div>
+          <button type="button" id="btn-run-rogue-traps" class="btn-danger">Launch All 6 Rogue Peer Attacks</button>
+        </div>
+        <p id="rogue-fetch-status" class="mono micro-status" role="status">Ready — press the button above to test all 6 live traps.</p>
+        <ul id="rogue-trap-results" class="trap-grid"></ul>
+      </section>
+
+      <section id="vault-section" class="panel" aria-labelledby="vault-section-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="vault-section-heading">3. KeyDiode Isolated BYOK Vault (Cross-Origin Process Boundary)</h2>
+            <p class="muted">
+              Optional: connect a capped API key below to chat with our 4-agent Neuro SAN network and cross-origin partner
+              <code>harbor-supply-peer.pages.dev</code>. Your real key never enters <code>diodeledger.pages.dev</code> memory or storage.
+            </p>
+          </div>
+        </div>
+
+        <div id="vault-iframe-wrap" class="vault-frame-wrap">
+          <iframe
+            id="keydiode-vault-frame"
+            title="KeyDiode Cross-Origin API Key Vault"
+            class="vault-iframe"
+            allow="clipboard-write"
+          ></iframe>
+        </div>
+
+        <div id="vault-worker-fallback" class="worker-fallback" hidden>
+          <h3>Dedicated Web Worker Vault Fallback Active</h3>
+          <p class="muted">Cross-origin Vault frame was unavailable in this environment; keys remain isolated inside a Dedicated Web Worker RAM closure.</p>
+          <div class="btn-row">
+            <input id="worker-key-input" type="password" autocomplete="off" placeholder="Paste otk_..., sk-or-..., sk-..., or AIza... key" />
+            <button type="button" id="worker-key-save" class="btn-accent">Arm Key in Worker RAM</button>
+          </div>
+          <p id="worker-vault-status" class="micro-status" role="status"></p>
+        </div>
+      </section>
+
+      <section id="assistant" class="panel assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">4. Multi-Agent Reconciliation Assistant (Open Agentic Web MVP Profile 0.3)</h2>
+        <p class="muted">
+          4 least-privilege agents (<code>reconciliation_concierge</code>, <code>invoice_auditor</code>, <code>security_sentinel</code>,
+          <code>dossier_sealer</code>) collaborating with pinned peer <code>harbor-supply-peer.pages.dev</code>.
+        </p>
+        <p class="assistant-note">
+          Your messages and this page's reconciliation data go strictly from the isolated KeyDiode Vault to the LLM provider you choose.
+          Irreversible ECDSA P-256 sealing and every cross-origin partner request display 100% of the payload for your explicit approval.
+        </p>
+        <p id="assistant-status" class="micro-status" role="status">
+          Connecting the assistant... If this message stays, the Zero-Key workbench above remains fully usable.
+        </p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="ecosystem-heading">
+        <h2 id="ecosystem-heading">5. Four-Origin Static Topology &amp; Defense Telemetry Log</h2>
+        <div class="origin-cards">
+          <article class="origin-card">
+            <h3>Primary App</h3>
+            <code>diodeledger.pages.dev</code>
+            <p>4-agent reconciliation hub, 99:0 passive honeyword trap, 100% full-payload Consent Cards.</p>
+          </article>
+          <article class="origin-card">
+            <h3>KeyDiode Vault</h3>
+            <a href="https://keydiode-vault.pages.dev" target="_blank" rel="noopener noreferrer">keydiode-vault.pages.dev</a>
+            <p>Dedicated Chrome Site-Isolation process holding visitor API keys strictly in RAM closure.</p>
+          </article>
+          <article class="origin-card">
+            <h3>Clean Supplier Peer</h3>
+            <a href="https://harbor-supply-peer.pages.dev" target="_blank" rel="noopener noreferrer">harbor-supply-peer.pages.dev</a>
+            <p>SHA-256 pinned Harbor Supply catalog &amp; GRN warehouse verification peer over action bridge.</p>
+          </article>
+          <article class="origin-card">
+            <h3>Rogue Vendor Testbed</h3>
+            <a href="https://rogue-vendor-peer.pages.dev" target="_blank" rel="noopener noreferrer">rogue-vendor-peer.pages.dev</a>
+            <p>Denied from live delegation; hosts 6 live synthetic Open Agentic Web attacks for verification.</p>
+          </article>
+        </div>
+        <h3>Recent Defense Telemetry</h3>
+        <ul id="defense-log-list" class="defense-log"></ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>DiodeLedger + <code>@diodeledger/key-diode</code> · MIT License · 100% Synthetic Commercial Data · Honest Client-Side Threat Boundaries.</p>
+      </div>
+    </footer>
+  </body>
+</html>

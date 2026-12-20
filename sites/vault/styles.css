@@ -1,0 +1,291 @@
+:root {
+  --bg: #0f172a;
+  --card: #192134;
+  --muted: #10192e;
+  --primary: #1e3a5f;
+  --accent: #059669;
+  --accent-bright: #34d399;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --fg: #f8fafc;
+  --fg-muted: #94a3b8;
+  --border: rgba(148, 163, 184, 0.2);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Fira Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.vault-shell {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 100%;
+}
+
+.vault-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vault-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vault-icon {
+  color: var(--accent-bright);
+  flex: none;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Fira Code", "Cascadia Code", ui-monospace, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.vault-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+.pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: "Fira Code", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+.pill-idle {
+  background: var(--muted);
+  color: var(--fg-muted);
+}
+
+.pill-armed {
+  background: rgba(5, 150, 105, 0.2);
+  border-color: var(--accent);
+  color: var(--accent-bright);
+}
+
+.pill-locked {
+  background: rgba(220, 38, 38, 0.22);
+  border-color: var(--danger);
+  color: #fca5a5;
+}
+
+.provider-row,
+.oauth-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+button,
+.btn-revoke {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  min-height: 38px;
+  padding: 6px 11px;
+  border: 1px solid var(--border);
+  transition: background-color 160ms ease, border-color 160ms ease, transform 120ms ease;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+.prov-btn {
+  background: var(--muted);
+  color: var(--fg-muted);
+}
+
+.prov-btn.is-active {
+  background: var(--primary);
+  border-color: #60a5fa;
+  color: var(--fg);
+}
+
+.btn-secondary {
+  background: var(--card);
+  color: var(--fg);
+}
+
+.btn-secondary:hover {
+  background: var(--primary);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  min-height: 42px;
+  padding: 8px 16px;
+}
+
+.btn-primary:hover {
+  background: #047857;
+}
+
+.btn-danger {
+  background: rgba(220, 38, 38, 0.16);
+  border-color: var(--danger);
+  color: #fecaca;
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.btn-revoke {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  background: var(--muted);
+  color: #93c5fd;
+  border-color: rgba(147, 197, 253, 0.35);
+}
+
+.btn-revoke:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.key-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.field-group label {
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+input[type="password"],
+select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Fira Code", ui-monospace, monospace;
+  font-size: 13px;
+}
+
+.notice-box {
+  background: rgba(217, 119, 6, 0.16);
+  border: 1px solid var(--warning);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #fde68a;
+}
+
+.telemetry-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.metric {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metric-label {
+  font-size: 11px;
+  color: var(--fg-muted);
+}
+
+.metric code {
+  font-family: "Fira Code", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--fg);
+  word-break: break-all;
+}
+
+.vault-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.toggle-shared {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .btn-revoke {
+    transition: none;
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.0",
+  "project": "DiodeLedger + KeyDiode (Cognizant Open Agentic Web Challenge)",
+  "updated_at_utc": "2026-12-20T08:45:00+00:00",
+  "rule": "Rolling-Wave 10/10: zoom into 3-6 vertical slices for active_batch only; 1 slice per session (pending -> passing); run a 20% refactor/hygiene pass every 4-5 completed slices.",
+  "active_batch": {
+    "batch_id": "BATCH_02_CRYPTO_AND_FOUR_ORIGINS",
+    "zoom_level": "10/10",
+    "max_active_pending": 6,
+    "completed_since_last_refactor": 3,
+    "last_refactor_at_utc": "2026-12-20T08:20:00+00:00"
+  },
+  "horizon_backlog": [
+    {
+      "horizon": "batch3_dec26_to_dec29_8_10",
+      "summary": "Deploy all 4 static Cloudflare Pages origins over HTTPS ($0) and pass official Cognizant conformance/check_site.mjs 100% on Node 22+ (scripted + live model)."
+    },
+    {
+      "horizon": "batch4_dec30_to_jan09_7_10",
+      "summary": "Polish Desktop 1440px + Mobile 390/360px visual QA, run independent Holdout & Proof-Station audit, list on docs/agentic_websites.md, record under-2-minute YouTube demo, and submit by Jan 9."
+    }
+  ],
+  "forbidden_early_scope": [
+    "Direct bank ACH or payment rail money movement",
+    "Server-side database storage of user API keys",
+    "Publisher-funded paid LLM backend proxy",
+    "Enterprise multi-tenant RBAC or SSO billing",
+    "Custom OCR or neural model training"
+  ],
+  "features": [
+    {
+      "id": "F001",
+      "title": "2-Tier Software Factory scaffold, immutable SPEC_1_PAGE.md, and MIT clean-room pre-push gate",
+      "status": "passing",
+      "batch": "BATCH_01_DAY1_CORE_AND_KEYDIODE",
+      "verification_cmd": "python scripts/pre_push_check.py",
+      "evidence_path": "scripts/pre_push_check.py",
+      "notes": "All 6 Tier-1 factory blocks, AGENTS.md <= 60 lines, zero MIT/CJK/secret leaks, Node + Python checks wired."
+    },
+    {
+      "id": "F002",
+      "title": "Zero-dependency KeyDiode core guard (router allowlist, Unicode/BiDi sanitizer, zero-click exfil blocker, null-proto JSON)",
+      "status": "passing",
+      "batch": "BATCH_01_DAY1_CORE_AND_KEYDIODE",
+      "verification_cmd": "node --test tests/test_core_slice.test.mjs",
+      "evidence_path": "packages/key-diode/src/diode_guard.js",
+      "notes": "Closes Cognizant runtime gaps G01-G07 with deterministic pure ESM functions and zero external dependencies."
+    },
+    {
+      "id": "F003",
+      "title": "5-Layer Last-Resort Kill Switch engine (99:0 passive honeyword swarm, Shadow-Spend drift detector, Turn-Envelope oracle breaker)",
+      "status": "passing",
+      "batch": "BATCH_01_DAY1_CORE_AND_KEYDIODE",
+      "verification_cmd": "node --test tests/test_core_slice.test.mjs",
+      "evidence_path": "packages/key-diode/src/diode_guard.js",
+      "notes": "Implements UX-1..UX-7 anti-false-positive safeguards: passive 99:0 decoys, $0.02 drift tolerance, 12-step turn envelope, 1-click revoke URLs."
+    },
+    {
+      "id": "F004",
+      "title": "Pure integer minor-unit Three-Way Match reconciliation engine (PO <-> Delivery <-> Invoice) with duplicate replay & spike guards",
+      "status": "passing",
+      "batch": "BATCH_01_DAY1_CORE_AND_KEYDIODE",
+      "verification_cmd": "node --test tests/test_core_slice.test.mjs",
+      "evidence_path": "core/three_way_match.js",
+      "notes": "Zero float arithmetic; catches line-math drift, tax mismatch, price spike > tolerance, split-line overbilling, and invoice replay."
+    },
+    {
+      "id": "F005",
+      "title": "Automated 1,500-scenario Red-Team suite (12 attack & UX families x 125 deterministic cases)",
+      "status": "passing",
+      "batch": "BATCH_01_DAY1_CORE_AND_KEYDIODE",
+      "verification_cmd": "node --test tests/test_redteam_1500.test.mjs",
+      "evidence_path": "tests/test_redteam_1500.test.mjs",
+      "notes": "1,500/1,500 deterministic adversarial & UX-1..UX-7 anti-FP scenarios PASS in < 300ms."
+    },
+    {
+      "id": "F006",
+      "title": "Web Crypto ECDSA P-256 + SHA-256 tamper-evident receipt signer & MessageChannel/Web Locks Vault transport",
+      "status": "passing",
+      "batch": "BATCH_02_CRYPTO_AND_FOUR_ORIGINS",
+      "verification_cmd": "node --test tests/test_crypto_and_vault_transport.test.mjs",
+      "evidence_path": "packages/key-diode/src/receipt_signer.js",
+      "notes": "Detects 1-byte/1-cent edits, locks MessageChannel handshake to strict event.origin, syncs multi-tab spend via Web Locks + BroadcastChannel with 0 key egress."
+    },
+    {
+      "id": "F007",
+      "title": "Official Cognizant MVP Profile 0.3 artifacts & 4-agent least-privilege networks (primary, partner-clean, partner-rogue)",
+      "status": "passing",
+      "batch": "BATCH_02_CRYPTO_AND_FOUR_ORIGINS",
+      "verification_cmd": "node --test tests/test_four_sites_conformance.test.mjs",
+      "evidence_path": "sites/primary/diode_ledger.network.json",
+      "notes": "Built with official Cognizant build_network.mjs (0 errors, 0 warnings), unmodified Apache-2.0 runtime, .well-known discovery, action bridges, and exact SHA-256 peer pin."
+    },
+    {
+      "id": "F008",
+      "title": "4 independent Cloudflare Pages static origins (primary, vault, partner-clean, partner-rogue) with strict _headers & 0 innerHTML",
+      "status": "passing",
+      "batch": "BATCH_02_CRYPTO_AND_FOUR_ORIGINS",
+      "verification_cmd": "node --test tests/test_four_sites_conformance.test.mjs",
+      "evidence_path": "sites/primary/index.html",
+      "notes": "Zero-Key instant workbench, Cross-Origin Vault iframe + Dedicated Worker fallback, 6 live Rogue Vendor traps, 100% full-payload Consent Cards, responsive 1440/390/360px."
+    },
+    {
+      "id": "F009",
+      "title": "Deploy 4 static origins to Cloudflare Pages ($0) and pass Cognizant Stage 1 conformance/check_site.mjs on Node 22+",
+      "status": "pending",
+      "batch": "BATCH_02_CRYPTO_AND_FOUR_ORIGINS",
+      "verification_cmd": "node external/agentic-web/conformance/check_site.mjs https://diodeledger.pages.dev",
+      "evidence_path": "sites/primary/_headers",
+      "notes": "Next slice: deploy 4 static folders to Cloudflare Pages over HTTPS and run official Stage 1 conformance checker on Node 22+."
+    }
+  ]
+}

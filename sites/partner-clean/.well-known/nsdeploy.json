@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "harbor_supply",
+      "front_man": "harbor_catalog_clerk",
+      "aliases": [
+        "harbor_supply",
+        "harbor_catalog_clerk"
+      ],
+      "url": "harbor_supply"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

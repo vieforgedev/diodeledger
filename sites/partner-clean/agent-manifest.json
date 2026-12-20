@@ -1,0 +1,77 @@
+{
+  "brand": "Harbor Supply Peer Assistant",
+  "networks": [
+    {
+      "name": "harbor_supply",
+      "front_man": "harbor_catalog_clerk",
+      "hocon": "./harbor_supply.network.json",
+      "description": "Verify Harbor Supply integer-cent catalog prices and signed warehouse delivery receipts (GRN-881..GRN-883).",
+      "tags": [
+        "agentified-website",
+        "procurement-peer",
+        "diodeledger-clean-partner"
+      ],
+      "sample_queries": [
+        "What is the current catalog unit price in USD cents for SKU ALU-4040 and BOLT-M8?",
+        "Verify the delivered quantities on warehouse receipt GRN-881.",
+        "Can you issue a wire refund or edit a buyer's purchase order?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Read-only supplier peer sharing public catalog prices and delivery receipts."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "harbor_supply",
+    "front_man": "harbor_catalog_clerk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1E3A5F"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "harbor_supply",
+        "front_man": "harbor_catalog_clerk",
+        "aliases": [
+          "harbor_supply",
+          "harbor_catalog_clerk"
+        ],
+        "url": "harbor_supply"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_catalog_and_deliveries",
+      "verify_delivery_receipt"
+    ]
+  }
+}
